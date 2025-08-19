@@ -17,6 +17,7 @@ class MainSpider(scrapy.Spider):
     def parse(self, response):
         for cyber in response.css("div.emproduct_right"):
             loader = ComponentsLoader(item=ComponentsPriceItem(),selector = cyber,  response=response)
+            loader.add_value("store_name", "Cyberpuerta")
             loader.add_css("sku", "div.emproduct_right_artnum::text")
             loader.add_css("name", "a.emproduct_right_title::text")
             loader.add_css("price", "label.price::text")
