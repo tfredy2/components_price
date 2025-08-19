@@ -13,3 +13,4 @@ class ComponentsPriceItem(scrapy.Item):
     url = scrapy.Field()
     stock = scrapy.Field()
     envio = scrapy.Field()
+    store_name = scrapy.Field()
